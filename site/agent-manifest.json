@@ -1,0 +1,85 @@
+{
+  "brand": "VeriMesh Trust Desk",
+  "networks": [
+    {
+      "name": "verimesh",
+      "front_man": "verimesh_front_desk",
+      "hocon": "./verimesh.network.json",
+      "description": "Inspect any Open Agentic Website for spec conformance and trust posture, filter the peer registry, generate hardened peer_policy JSON, and sign SHA-256 trust attestations.",
+      "tags": [
+        "agentified-website",
+        "trust-registry",
+        "conformance",
+        "security",
+        "developer-tool"
+      ],
+      "sample_queries": [
+        "Inspect VeriMesh itself and explain its 14-point trust score.",
+        "Filter the registry to show only sites with a closed peer policy and trust score above 85.",
+        "Generate a hardened peer_policy snippet for our verified peers.",
+        "Inspect the risky open-policy sample and explain which spec rules it violates.",
+        "Publish a signed trust attestation for VeriMesh with note 'Passed Stage 1 conformance'."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs page-local trust inspection and attestation actions only; cross-origin manifest reads are read-only public fetches initiated explicitly by the visitor."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "verimesh",
+    "front_man": "verimesh_front_desk",
+    "available": false,
+    "reason": "Static browser-native Open Agentic Web bundle; all inspection, cryptographic hashing, and agent orchestration run locally in the browser."
+  },
+  "theme": {
+    "primary": "#10b981"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "verimesh",
+        "front_man": "verimesh_front_desk",
+        "aliases": [
+          "verimesh",
+          "verimesh_front_desk",
+          "trust_auditor"
+        ],
+        "url": "verimesh"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_registry_state",
+      "inspect_agentic_site",
+      "filter_registry",
+      "stage_policy_snippet",
+      "publish_trust_attestation"
+    ]
+  }
+}

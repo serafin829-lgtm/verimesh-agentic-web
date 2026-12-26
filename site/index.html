@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VeriMesh — Open Agentic Web Trust Registry &amp; Live Spec Inspector</title>
+    <meta
+      name="description"
+      content="Inspect any Open Agentic Website for 14-point spec conformance, peer policy posture, and leaked secrets. Generate hardened closed peer_policy JSON and sign SHA-256 trust attestations."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a class="brand" href="#inspector" aria-label="VeriMesh Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+              <path d="M16 4L26 9.3V17.1C26 22.7 21.8 27.1 16 28.8C10.2 27.1 6 22.7 6 17.1V9.3L16 4Z" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 16.5L14.8 19.3L20.5 13.5" stroke="#F3F4F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>VeriMesh</strong>
+            <span class="brand-sub mono">OPEN AGENTIC WEB</span>
+          </span>
+        </a>
+
+        <nav class="top-nav" aria-label="Primary sections">
+          <button type="button" class="nav-tab active" data-tab-target="inspector">Inspector</button>
+          <button type="button" class="nav-tab" data-tab-target="registry">Registry &amp; Policy</button>
+          <button type="button" class="nav-tab" data-tab-target="sdk">Guard SDK &amp; Ledger</button>
+          <button type="button" class="nav-tab" data-tab-target="assistant">Agent Desk</button>
+        </nav>
+
+        <div class="topbar-status" aria-label="Conformance status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="mono">SPEC v1 · 3 AGENTS</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <!-- HERO / INSTANT ORIENTATION (<3s) -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow mono">TRUST INFRASTRUCTURE FOR BROWSER-NATIVE AGENTS</p>
+          <h1 id="hero-heading">Verify any Open Agentic Website before your agent trusts it.</h1>
+          <p class="hero-lead">
+            Live 14-point conformance auditing, hardened <code class="mono">peer_policy</code> generation,
+            SHA-256 hash-chained attestations, and a zero-dependency guardrail SDK — running 100% in your browser.
+          </p>
+        </div>
+
+        <form id="inspect-form" class="inspect-bar" aria-label="Inspect Open Agentic Website URL">
+          <label for="inspect-url" class="sr-only">Open Agentic Website URL</label>
+          <input
+            id="inspect-url"
+            name="url"
+            type="text"
+            class="inspect-input mono"
+            placeholder="https://your-agentic-site.example/ or 'self'"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="vm-btn vm-btn-primary">Run 14-Point Audit</button>
+        </form>
+
+        <div class="preset-row" role="group" aria-label="Quick audit presets">
+          <span class="preset-label">Quick audit:</span>
+          <button type="button" class="preset-pill" data-inspect-preset="self">VeriMesh (Live Self)</button>
+          <button type="button" class="preset-pill" data-inspect-preset="sample-closed">Hardened Peer (Closed)</button>
+          <button type="button" class="preset-pill preset-warn" data-inspect-preset="sample-risky">Risky Site (Open Policy)</button>
+        </div>
+      </section>
+
+      <!-- SECTION 1: LIVE 14-POINT SPEC & TRUST INSPECTOR -->
+      <section id="inspector" class="panel" aria-labelledby="inspector-heading">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker mono">01 · LIVE CONFORMANCE &amp; TRUST AUDITOR</p>
+            <h2 id="inspector-heading">Spec Conformance Report</h2>
+          </div>
+          <div class="panel-actions">
+            <button type="button" id="btn-stage-verified" class="vm-btn vm-btn-ghost">Build Closed Policy</button>
+            <button type="button" id="btn-attest-current" class="vm-btn vm-btn-primary">Sign &amp; Attest (SHA-256)</button>
+          </div>
+        </div>
+
+        <div class="audit-overview">
+          <div class="score-card">
+            <div id="audit-score-ring" class="score-ring" aria-hidden="true">
+              <div class="score-ring-inner">
+                <span id="audit-score-num" class="score-num mono">--</span>
+                <span class="score-max mono">/100</span>
+              </div>
+            </div>
+            <div class="score-info">
+              <div class="score-title-row">
+                <h3 id="audit-site-name">Loading live self-audit…</h3>
+                <span id="audit-grade-badge" class="grade-pill grade-a">Grade --</span>
+              </div>
+              <p id="audit-site-url" class="audit-url mono"></p>
+              <div id="audit-meta-row" class="meta-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="audit-checks-list" class="checks-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- SECTION 2: AGENT TRUST REGISTRY + HARDENED POLICY BUILDER -->
+      <section id="registry" class="panel" aria-labelledby="registry-heading">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker mono">02 · PEER DISCOVERY &amp; POLICY HARDENING</p>
+            <h2 id="registry-heading">Agentic Trust Registry</h2>
+          </div>
+          <span id="registry-count" class="mono muted-tag">0 sites</span>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Registry filters">
+          <label class="filter-field">
+            <span>Category</span>
+            <select id="filter-category">
+              <option value="all">All categories</option>
+              <option value="Security &amp; Trust">Security &amp; Trust</option>
+              <option value="Logistics &amp; Marine">Logistics &amp; Marine</option>
+              <option value="Public Health">Public Health</option>
+              <option value="Commerce Reference">Commerce Reference</option>
+              <option value="Unverified Retail">Unverified Retail</option>
+              <option value="Live Audited">Live Audited</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Peer Policy</span>
+            <select id="filter-policy">
+              <option value="all">All policies</option>
+              <option value="closed">Closed (Hardened)</option>
+              <option value="open">Open (Caution)</option>
+            </select>
+          </label>
+          <label class="filter-field filter-range">
+            <span>Min Trust Score: <strong id="filter-score-val" class="mono">0+</strong></span>
+            <input id="filter-score" type="range" min="0" max="100" step="5" value="0" />
+          </label>
+        </div>
+
+        <div class="registry-split">
+          <div id="registry-rows" class="registry-list" aria-live="polite"></div>
+
+          <aside class="policy-box" aria-labelledby="policy-heading">
+            <div class="policy-head">
+              <div>
+                <h3 id="policy-heading">Hardened Manifest Snippet</h3>
+                <p class="policy-sub">Drop into <code class="mono">agent-manifest.json</code> (Spec §3.3)</p>
+              </div>
+              <button type="button" id="btn-copy-policy" class="vm-btn vm-btn-sm vm-btn-ghost">Copy JSON</button>
+            </div>
+            <pre id="policy-snippet-code" class="code-block mono"></pre>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION 3: REUSABLE COMMUNITY GUARD SDK + HASH-CHAINED AUDIT LEDGER -->
+      <section id="sdk" class="panel" aria-labelledby="sdk-heading">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker mono">03 · REUSABLE OPEN-SOURCE COMPONENT (MIT)</p>
+            <h2 id="sdk-heading">VeriMesh Guard SDK &amp; Tamper-Evident Ledger</h2>
+          </div>
+          <span id="ledger-chain-badge" class="status-tag tag-pass">SHA-256 Chain Verified</span>
+        </div>
+
+        <div class="sdk-split">
+          <div class="sdk-card">
+            <h3>Drop-in <code class="mono">./lib/verimesh-guard.js</code></h3>
+            <p class="sdk-desc">
+              A zero-dependency ES module any Open Agentic Website can import for Spec §3.1 irreversible-action
+              <code class="mono">&lt;dialog&gt;</code> consent gates, Spec §4 pre-publish secret scanning, and Web Crypto SHA-256 audit chains.
+            </p>
+            <pre class="code-block mono">import {
+  confirmActionDialog,
+  scanForSecrets,
+  AuditLedger
+} from "./lib/verimesh-guard.js";</pre>
+
+            <div class="sdk-tester">
+              <label for="sdk-scan-input" class="sdk-label">Live Spec §4 Secret Leak Pre-Flight Test</label>
+              <div class="sdk-input-row">
+                <input
+                  id="sdk-scan-input"
+                  type="text"
+                  class="inspect-input mono"
+                  value='{"brand": "My Agentic Site", "llm_router": {"base_url": "https://api.otari.ai/api/v1"}}'
+                />
+                <button type="button" id="btn-run-secret-demo" class="vm-btn vm-btn-ghost">Scan Payload</button>
+              </div>
+              <p id="sdk-scan-output" class="sdk-output mono" role="status">Click Scan Payload to run Spec §4 secret check.</p>
+            </div>
+          </div>
+
+          <div class="ledger-card">
+            <h3>Signed Trust Attestation Ledger</h3>
+            <p class="sdk-desc">
+              Every attestation hashes its payload together with the previous entry's SHA-256 digest via Web Crypto.
+            </p>
+            <div id="ledger-entries" class="ledger-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: LIVE MULTI-AGENT DESK (OFFICIAL OPEN AGENTIC WEB RUNTIME) -->
+      <section id="assistant" class="panel" aria-labelledby="assistant-heading">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker mono">04 · LIVE BROWSER-NATIVE MULTI-AGENT NETWORK</p>
+            <h2 id="assistant-heading">VeriMesh Agent Desk</h2>
+          </div>
+          <span class="mono muted-tag">verimesh_front_desk → trust_auditor · policy_architect</span>
+        </div>
+
+        <p class="assistant-intro">
+          Ask the 3-agent network to audit any URL, filter the Trust Registry, generate a hardened
+          <code class="mono">peer_policy</code> snippet, or sign an irreversible SHA-256 attestation (protected by the Spec §3.1 consent dialog).
+          Your API key stays in your browser and is sent only to your chosen model router (Mozilla Otari or OpenRouter).
+        </p>
+        <p id="assistant-status" class="assistant-status mono" role="status">
+          Booting Open Agentic Web browser runtime…
+        </p>
+
+        <div id="agent-app" class="agent-app-frame">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI Model Settings (Otari / BYOK)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><strong>VeriMesh</strong> · Open Agentic Web Challenge · MIT License</span>
+        <span class="mono">
+          <a href="./agent-manifest.json">agent-manifest.json</a> ·
+          <a href="./verimesh.network.json">verimesh.network.json</a> ·
+          <a href="./.well-known/nsdeploy-agent.json">.well-known</a> ·
+          <a href="./lib/verimesh-guard.js">verimesh-guard.js</a>
+        </span>
+      </div>
+    </footer>
+
+    <div id="vm-toast" class="vm-toast mono" role="status" hidden></div>
+  </body>
+</html>

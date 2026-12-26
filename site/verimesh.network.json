@@ -1,0 +1,107 @@
+{
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "VeriMesh",
+      "grounding_rules": "Always ground every score, manifest field, registry entry, and attestation hash in tool output from website_get_registry_state or website_inspect_agentic_site. Never invent scores, URLs, or hashes. Re-read state when the visitor may have interacted with the page."
+    }
+  },
+  "tools": [
+    {
+      "name": "verimesh_front_desk",
+      "function": {
+        "description": "Front-desk orchestrator for VeriMesh: inspects Open Agentic Websites, queries the trust registry, delegates deep audits to trust_auditor and policy hardening to policy_architect, and signs SHA-256 trust attestations after visitor confirmation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor's or calling agent's request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the front-desk agent on the {site_name} Open Agentic Web Trust Registry and Live Spec Inspector.\n{grounding_rules}\nWorkflow:\n- Call website_get_registry_state first to see the live registry, current audit report, active filters, and hash-chained attestation ledger.\n- For auditing a URL or preset profile, delegate to trust_auditor or call website_inspect_agentic_site directly.\n- For generating hardened agent-manifest.json peer_policy / allowed_peers configurations, delegate to policy_architect or call website_stage_policy_snippet.\n- For filtering the visible registry, call website_filter_registry.\n- Only call website_publish_trust_attestation when the visitor explicitly asks to sign and record a trust attestation; it is irreversible and will prompt the visitor for confirmation.\nBe concise, technical, and cite exact Open Agentic Web spec sections (§2.1, §3.1, §3.2, §3.3, §4, §5, §6).",
+      "tools": [
+        "trust_auditor",
+        "policy_architect",
+        "website_get_registry_state",
+        "website_inspect_agentic_site",
+        "website_filter_registry",
+        "website_stage_policy_snippet",
+        "website_publish_trust_attestation"
+      ]
+    },
+    {
+      "name": "trust_auditor",
+      "function": {
+        "description": "Specialist agent that inspects an Open Agentic Website's manifest, network JSON, CORS posture, secret hygiene, and irreversible-action guardrails, returning a prioritized remediation report.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "description": "Target URL or preset key ('self', 'sample-closed', 'sample-risky') to inspect."
+            }
+          },
+          "required": [
+            "target"
+          ]
+        }
+      },
+      "instructions": "You are the Trust Auditor specialist inside {site_name}. Call website_inspect_agentic_site with the requested target, then summarize the 0-100 Trust Score, grade, every failed or warning check with its exact spec section, and concrete fixes.",
+      "tools": [
+        "website_inspect_agentic_site",
+        "website_get_registry_state"
+      ]
+    },
+    {
+      "name": "policy_architect",
+      "function": {
+        "description": "Specialist agent that crafts hardened peer_policy and allowed_peers JSON blocks for agent-manifest.json based on verified registry entries.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "peer_ids": {
+              "type": "string",
+              "description": "Comma-separated registry IDs or 'verified' to include all high-trust peers."
+            }
+          },
+          "required": [
+            "peer_ids"
+          ]
+        }
+      },
+      "instructions": "You are the Policy Architect specialist inside {site_name}. Read website_get_registry_state, select only high-trust HTTPS peers without secret leaks, call website_stage_policy_snippet to load the hardened JSON into the Policy Builder, and explain why closed peer_policy protects visitors.",
+      "tools": [
+        "website_get_registry_state",
+        "website_stage_policy_snippet"
+      ]
+    },
+    {
+      "name": "website_get_registry_state",
+      "toolbox": "website_get_registry_state"
+    },
+    {
+      "name": "website_inspect_agentic_site",
+      "toolbox": "website_inspect_agentic_site"
+    },
+    {
+      "name": "website_filter_registry",
+      "toolbox": "website_filter_registry"
+    },
+    {
+      "name": "website_stage_policy_snippet",
+      "toolbox": "website_stage_policy_snippet"
+    },
+    {
+      "name": "website_publish_trust_attestation",
+      "toolbox": "website_publish_trust_attestation"
+    }
+  ]
+}

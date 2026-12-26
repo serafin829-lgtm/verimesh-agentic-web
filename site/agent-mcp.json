@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "verimesh",
+  "front_man": "verimesh_front_desk",
+  "available": false,
+  "reason": "Static browser-native Open Agentic Web bundle; a public MCP facade requires an application host."
+}
