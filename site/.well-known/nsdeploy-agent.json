@@ -1,0 +1,6 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "manifest": "/agent-manifest.json",
+  "links": "/links.json",
+  "agent_mcp": "/agent-mcp.json"
+}
