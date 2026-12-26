@@ -1,0 +1,12 @@
+Official conformance check against https://verimesh-agentic-web.pages.dev/
+Date: 2026-12-26 10:50 Europe/Madrid
+
+First run from this sandbox failed S1 because local DNS maps public hosts to 198.18.0.0/15 (benchmark range), which the checker refuses as non-public.
+Public DNS (Cloudflare DNS / Google DNS) resolves verimesh-agentic-web.pages.dev to 172.66.47.104 and 172.66.44.152.
+Re-run with those public addresses: Result: PASS, including S2 site.https PASS.
+P2 page.model is INFO because --scripted-only skipped the real model request.
+
+PASS S1 S2 M1 M2 M3 M4 M5 L1 N1 N2 N3 N4 N5 N6 N7 N8 N9 N10 N11 N12 F1 R1
+PASS P1 P3 P4 P5 P6
+INFO P2 (scripted-only)
+Result: PASS. The files and the page meet the Stage 1 criteria.
